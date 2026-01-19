@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basreng Biyung | Jagonya Kriuk Pedas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --brand-primary: #FF6B6B;
+            --brand-secondary: #4ECDC4;
+            --brand-accent: #FFE66D;
+            --brand-dark: #1A535C;
+            --brand-light: #F7FFF7;
+            --brand-gradient: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--brand-light);
+            overflow-x: hidden;
+        }
+
+        /* Smooth Animations */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Navigation */
+        .navbar { 
+            background: var(--brand-gradient);
+            border-bottom: 4px solid var(--brand-accent);
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.2);
+            animation: slideDown 0.5s ease;
+            padding: 1rem 0;
+        }
+        
+        .brand-name { 
+            font-family: 'Bungee', cursive; 
+            color: white !important; 
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-size: 1.6rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            transition: all 0.3s;
+            position: relative;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--brand-accent);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .nav-link:hover {
+            color: var(--brand-accent) !important;
+            transform: translateY(-2px);
+        }
+        
+        .cart-nav-link {
+            position: relative;
+            background: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: var(--brand-primary) !important;
+            border: 3px solid var(--brand-accent);
+            transition: all 0.3s;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(255, 230, 109, 0.4);
+        }
+        
+        .cart-nav-link:hover { 
+            transform: scale(1.08) translateY(-2px); 
+            background: var(--brand-accent);
+            box-shadow: 0 6px 25px rgba(255, 230, 109, 0.6);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px; right: -8px;
+            background: var(--brand-primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 50%;
+            font-weight: 900;
+            box-shadow: 0 3px 10px rgba(255, 107, 107, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 120px 0 140px 0;
+            background: var(--brand-gradient);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.3);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -300px;
+            right: -150px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section h1 {
+            font-family: 'Bungee';
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .btn-hero {
+            background: white;
+            color: var(--brand-primary);
+            border: 3px solid var(--brand-accent);
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.5);
+            background: var(--brand-accent);
+        }
+
+        /* Product Cards */
+        .card-product {
+            border: 2px solid #eee;
+            border-radius: 30px;
+            background: white;
+            padding: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-product::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--brand-gradient);
+            opacity: 0;
+            transition: 0.4s;
+            z-index: 0;
+        }
+        
+        .card-product:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 107, 107, 0.15);
+            border-color: var(--brand-accent);
+        }
+        
+        .card-product:hover::before {
+            opacity: 0.05;
+        }
+
+        .card-product > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-img-container { 
+            width: 100%; 
+            aspect-ratio: 1/1; 
+            overflow: hidden; 
+            border-radius: 25px; 
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .product-img-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .card-product:hover .product-img-container img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .product-title { 
+            color: var(--brand-dark); 
+            font-weight: 800; 
+            font-size: 1rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .product-price { 
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900; 
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Quantity Control */
+        .qty-control {
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            background: linear-gradient(135deg, var(--brand-secondary) 0%, #3db8af 100%);
+            border-radius: 50px;
+            padding: 8px; 
+            margin-bottom: 0; 
+            border: 2px solid var(--brand-accent);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .btn-qty {
+            width: 36px; 
+            height: 36px; 
+            border-radius: 50%;
+            border: none; 
+            background: white; 
+            font-weight: 900;
+            color: var(--brand-primary); 
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .btn-qty:hover { 
+            background: var(--brand-accent); 
+            transform: scale(1.15);
+            box-shadow: 0 5px 15px rgba(255, 230, 109, 0.5);
+        }
+
+        .qty-control span {
+            color: white;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-add-cart {
+            background: var(--brand-accent);
+            color: var(--brand-dark);
+            border: 3px solid var(--brand-dark); 
+            width: 100%; 
+            padding: 14px;
+            border-radius: 50px; 
+            font-weight: 900; 
+            font-size: 0.9rem; 
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(255, 230, 109, 0.4);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        
+        .btn-add-cart:hover { 
+            background: var(--brand-primary);
+            color: white;
+            border-color: var(--brand-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Section Styles */
+        section { padding: 100px 0; }
+        
+        .section-title { 
+            font-family: 'Bungee'; 
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 60px;
+            font-size: 2.8rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 3px solid var(--brand-accent);
+            height: 100%;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .contact-title {
+            color: var(--brand-dark);
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+        
+        .social-icon.whatsapp { background: linear-gradient(135deg, #25D366 0%, #20ba5a 100%); }
+        .social-icon.instagram { 
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+        }
+        .social-icon.tiktok { background: linear-gradient(135deg, #000000 0%, #333333 100%); }
+        .social-icon.facebook { background: linear-gradient(135deg, #1877F2 0%, #0d5dbf 100%); }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-info-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-info-icon {
+            font-size: 1.8rem;
+            margin-right: 20px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .map-container { 
+            border-radius: 30px; 
+            border: 5px solid var(--brand-accent); 
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1); 
+            height: 500px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .map-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        /* Modal Cart */
+        .modal-content { 
+            border-radius: 40px; 
+            border: 4px solid var(--brand-accent);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header { 
+            background: var(--brand-gradient);
+            color: white; 
+            border-radius: 40px 40px 0 0;
+            padding: 30px 35px;
+            border: none;
+        }
+        
+        .modal-header h5 {
+            font-family: 'Bungee';
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 35px;
+        }
+
+        /* Cart Items */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            border: 2px solid #f0f0f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .cart-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 25px rgba(255, 107, 107, 0.15);
+            border-color: var(--brand-accent);
+        }
+        
+        .cart-item-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid var(--brand-accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .cart-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .cart-item-name {
+            font-weight: 900;
+            color: var(--brand-dark);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-price {
+            color: #6c757d;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-total {
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+        
+        .cart-qty-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .cart-qty-badge {
+            background: var(--brand-secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 10px rgba(78, 205, 196, 0.3);
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .cart-qty-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-cart-qty {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--brand-accent);
+            background: white;
+            color: var(--brand-primary);
+            font-weight: 900;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        
+        .btn-cart-qty:hover {
+            background: var(--brand-accent);
+            transform: scale(1.15);
+            box-shadow: 0 4px 15px rgba(255, 230, 109, 0.5);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .empty-cart i {
+            font-size: 6rem;
+            color: #ddd;
+            margin-bottom: 25px;
+        }
+
+        .empty-cart-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--brand-dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-cart-text {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        /* Total Section */
+        .total-section {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            margin-top: 30px;
+            border: 3px solid var(--brand-accent);
+            box-shadow: 0 6px 20px rgba(255, 230, 109, 0.3);
+        }
+        
+        .total-label {
+            font-family: 'Bungee';
+            font-size: 1.4rem;
+            color: var(--brand-dark);
+        }
+        
+        .total-amount {
+            font-family: 'Bungee';
+            font-size: 2rem;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Form Styles */
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 16px 22px;
+            transition: all 0.3s;
+            background: white;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--brand-secondary);
+            box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.1);
+            background: white;
+        }
+
+        .form-label {
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .form-label i {
+            color: var(--brand-primary);
+            margin-right: 8px;
+        }
+
+        .btn-order {
+            background: var(--brand-gradient);
+            color: white;
+            border: none;
+            font-weight: 900;
+            border-radius: 50px;
+            padding: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s;
+            text-transform: uppercase;
+            width: 100%;
+        }
+        
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--brand-dark);
+            color: white;
+            padding: 50px 0;
+            border-top: 4px solid var(--brand-accent);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section { padding: 80px 0 100px 0; }
+            .hero-section h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .section-title { font-size: 2rem; }
+            .cart-item { flex-direction: column; text-align: center; }
+            .cart-item-img { margin: 0 0 15px 0; }
+            .cart-qty-controls { flex-direction: row; }
+            .social-icons-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-name" href="#home">BASRENG BIYUNG</a>
+            <div class="d-flex align-items-center order-lg-last ms-3">
+                <a class="cart-nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="fas fa-shopping-basket me-2"></i>KERANJANG
+                    <span class="cart-badge" id="cart-count">0</span>
+                </a>
+                <button class="navbar-toggler border-0 ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Cerita Biyung</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Lokasi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-section text-center">
+        <div class="container hero-content">
+            <h1>GURIHNYA JUARA!</h1>
+            <p class="hero-subtitle">Basreng Ikan Tenggiri Premium Asli Resep Biyung Semarang</p>
+            <a href="#products" class="btn btn-hero">MULAI BELANJA</a>
+        </div>
+    </header>
+
+    <section id="products" class="container">
+        <h2 class="section-title">Varian Terlaris</h2>
+        <div class="row g-4" id="menu-container"></div>
+    </section>
+
+    <section id="contact" style="background: linear-gradient(180deg, #ffffff 0%, var(--brand-light) 100%);">
+        <div class="container">
+            <h2 class="section-title">Mampir ke Outlet</h2>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5">
+                    <div class="contact-card">
+                        <h3 class="contact-title">Kontak Kami</h3>
+                        <p class="text-muted mb-4">Ingin jadi reseller atau beli partai besar? Hubungi kami langsung!</p>
+                        
+                        <div class="mb-4">
+                            <p class="fw-bold text-muted mb-3">Temukan Kami di:</p>
+                            <div class="social-icons-grid">
+                                <a href="https://wa.me/6289505659312" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="https://instagram.com/basrengbiyung" target="_blank" class="social-icon instagram" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://tiktok.com/@basrengbiyung" target="_blank" class="social-icon tiktok" title="TikTok">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                                <a href="https://facebook.com/basrengbiyung" target="_blank" class="social-icon facebook" title="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon text-success">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="small text-muted">WhatsApp</div>
+                                <div class="fw-bold">0895-0565-9312</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon text-danger">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div>
+                                <div class="small text-muted">Instagram</div>
+                                <div class="fw-bold">@basrengbiyung</div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt me-3 mt-1" style="color: var(--brand-primary); font-size: 1.5rem;"></i>
+                            <div>
+                                <div class="small text-muted mb-1">Alamat Outlet</div>
+                                <div class="fw-bold">Jl. Gajah Raya No. 12, Semarang</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15841.018047094042!2d110.435422!3d-6.979148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708ca672728951%3A0x6291a923597c23a0!2sJl.%20Gajah%20Raya%2C%20Semarang!5e0!3m2!1sid!2sid!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="mb-0"><i class="fas fa-shopping-basket me-2"></i>Pesanan Kamu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items-list"></div>
+                    <div class="total-section">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="total-label">Total Belanja:</span>
+                            <span class="total-amount" id="total-price">Rp 0</span>
+                        </div>
+                    </div>
+                    <form id="waForm" class="mt-4">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>Nama Penerima
+                            </label>
+                            <input type="text" id="cust-name" class="form-control" placeholder="Contoh: Budi Santoso" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-home"></i>Alamat Lengkap
+                            </label>
+                            <textarea id="cust-addr" class="form-control" rows="3" placeholder="Jl. Nama Jalan, No. Rumah, RT/RW, Kelurahan, Kecamatan..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-order">
+                            <i class="fab fa-whatsapp me-2"></i>Kirim Pesanan via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="fw-bold fs-5">© 2026 BASRENG BIYUNG SEMARANG</p>
+            <p class="mb-0 opacity-75">Dibuat dengan cinta untuk pecinta pedas di seluruh Indonesia</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const menuData = [
+            { id: 1, name: 'Original Daun Jeruk', price: 15000, img: 'https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?q=80&w=400' },
+            { id: 2, name: 'Pedas Daun Jeruk', price: 15000, img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=400' },
+            { id: 3, name: 'Ekstra Hot Biyung', price: 17000, img: 'https://images.unsplash.com/photo-1544333346-63e393726f43?q=80&w=400' },
+            { id: 4, name: 'Keju Asin Gurih', price: 18000, img: 'https://images.unsplash.com/photo-1528751014936-863e6e7a319c?q=80&w=400' },
+            { id: 5, name: 'Balado Pedas Manis', price: 15000, img: 'https://images.unsplash.com/photo-1600454021970-351feb4a214e?q=80&w=400' },
+            { id: 6, name: 'Jagung Bakar Madu', price: 15000, img: 'https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=400' },
+            { id: 7, name: 'Rumput Laut', price: 16000, img: 'https://images.unsplash.com/photo-1603048588665-791ca8aea617?q=80&w=400' },
+            { id: 8, name: 'Sapi Panggang', price: 16000, img: 'https://images.unsplash.com/photo-1621447509374-298379435422?q=80&w=400' },
+            { id: 9, name: 'Ayam Bawang', price: 15000, img: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?q=80&w=400' },
+            { id: 10, name: 'Barbeque (BBQ)', price: 15000, img: 'https://images.unsplash.com/photo-1626777553731-028889989932?q=80&w=400' },
+            { id: 11, name: 'Lada Hitam', price: 16000, img: 'https://images.unsplash.com/photo-1534422298391-e4f8c170db06?q=80&w=400' },
+            { id: 12, name: 'Mix 3 Rasa', price: 25000, img: 'https://images.unsplash.com/photo-1518013391915-e48694404de5?q=80&w=400' }
+        ];
+
+        let cart = [];
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = menuData.map(item => {
+                const cartItem = cart.find(c => c.id === item.id);
+                return `
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card-product">
+                        <div class="product-img-container">
+                            <img src="${item.img}" alt="${item.name}" loading="lazy">
+                        </div>
+                        <h6 class="product-title">${item.name}</h6>
+                        <p class="product-price">Rp ${item.price.toLocaleString()}</p>
+                        <div id="action-${item.id}">
+                            ${cartItem ? renderQtyCtrl(item.id, cartItem.qty) : `<button class="btn-add-cart" onclick="updateCart(${item.id}, 1)"><i class="fas fa-cart-plus me-2"></i>Tambah</button>`}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderQtyCtrl(id, qty) {
+            return `<div class="qty-control">
+                <button class="btn-qty" onclick="updateCart(${id}, -1)">-</button>
+                <span>${qty}</span>
+                <button class="btn-qty" onclick="updateCart(${id}, 1)">+</button>
+            </div>`;
+        }
+
+        function updateCart(id, delta) {
+            const product = menuData.find(m => m.id === id);
+            const index = cart.findIndex(c => c.id === id);
+            if (index > -1) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) cart.splice(index, 1);
+            } else if (delta > 0) {
+                cart.push({ ...product, qty: 1 });
+            }
+            renderMenu();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+            const list = document.getElementById('cart-items-list');
+            const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            document.getElementById('total-price').innerText = `Rp ${total.toLocaleString()}`;
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p class="empty-cart-title">Keranjang Masih Kosong</p>
+                        <p class="empty-cart-text">Yuk, pilih basreng favoritmu!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">Rp ${item.price.toLocaleString()} × ${item.qty} pcs</div>
+                        <div class="cart-item-total">Total: Rp ${(item.price * item.qty).toLocaleString()}</div>
+                    </div>
+                    <div class="cart-qty-controls">
+                        <div class="cart-qty-badge">${item.qty}</div>
+                        <div class="cart-qty-buttons">
+                            <button class="btn-cart-qty" onclick="updateCart(${item.id}, -1)" title="Kurangi">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="btn-cart-qty" onclick="updateCart(${item.id}, 1)" title="Tambah">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('waForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            const addr = document.getElementById('cust-addr').value;
+            const orderList = cart.map(i => `- ${i.name} (${i.qty}x) = Rp ${(i.price * i.qty).toLocaleString()}`).join('%0A');
+            const total = cart.reduce((s,i)=>s+(i.price*i.qty),0).toLocaleString();
+            const text = `*PESANAN BASRENG BIYUNG*%0A%0A*Nama:* ${name}%0A*Alamat:* ${addr}%0A%0A*Detail Pesanan:*%0A${orderList}%0A%0A*TOTAL: Rp ${total}*%0A%0ATerima kasih sudah order!`;
+            window.open(`https://wa.me/6289505659312?text=${text}`);
+        });
+
+        renderMenu();
+    </script>
+</body>
+</html>
